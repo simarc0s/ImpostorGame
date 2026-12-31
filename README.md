@@ -2,8 +2,6 @@
 
 A social deduction word game for the browser, in Portuguese. Every player gets a secret word, but the impostor gets a slightly different one. Everyone gives a hint, then the group votes on who the impostor is.
 
-**Play it:** [imp-one-peach.vercel.app](https://imp-one-peach.vercel.app)
-
 ## Features
 
 - Online rooms joined with a 4-character code, so each player can use their own phone
