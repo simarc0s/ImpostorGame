@@ -1,4 +1,10 @@
 {
   "buildCommand": "echo 'Static build'",
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "crons": [
+    {
+      "path": "/api/keepalive",
+      "schedule": "0 9 * * *"
+    }
+  ]
 }
