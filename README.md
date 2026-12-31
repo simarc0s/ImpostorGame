@@ -2,6 +2,8 @@
 
 A social deduction word game for the browser, in Portuguese. Every player gets a secret word, but the impostor gets a slightly different one. Everyone gives a hint, then the group votes on who the impostor is.
 
+**Play it:** [impostor-palavras.vercel.app](https://impostor-palavras.vercel.app)
+
 ## Features
 
 - Online rooms joined with a 4-character code, so each player can use their own phone
@@ -21,6 +23,7 @@ A social deduction word game for the browser, in Portuguese. Every player gets a
 public/index.html    # game interface
 api/words.js         # word pairs by category
 api/room.js          # create, join and update rooms
+api/keepalive.js     # daily query that keeps the free database awake
 IMPOSTOR-GAME.sql    # rooms table and trigger
 vercel.json
 ```
