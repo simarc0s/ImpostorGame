@@ -1,52 +1,46 @@
-# IMPOSTOR - Jogo de Palavras
+# Impostor
 
-Jogo de deducao social com salas por codigo. Agora as salas sao persistidas em Supabase para permitir criar/entrar entre dispositivos (ex.: host no PC e amigo no telemovel).
+A social deduction word game for the browser, in Portuguese. Every player gets a secret word, but the impostor gets a slightly different one. Everyone gives a hint, then the group votes on who the impostor is.
 
-## Deploy no Vercel
+**Play it:** [imp-one-peach.vercel.app](https://imp-one-peach.vercel.app)
 
-1. Liga o repositorio no Vercel.
-2. Define as variaveis de ambiente no projeto:
-   - SUPABASE_URL
-   - SUPABASE_SERVICE_ROLE_KEY
-3. Faz deploy.
+## Features
 
-## Setup do Supabase
+- Online rooms joined with a 4-character code, so each player can use their own phone
+- Choice of word category, number of players and number of impostors
+- Virtual players to fill a room
+- Voting with a results screen that reveals the words and the impostors
 
-1. Cria um projeto no Supabase.
-2. No SQL Editor, executa [IMPOSTOR-GAME.sql](IMPOSTOR-GAME.sql).
-3. Em Project Settings > API, copia:
-   - URL (SUPABASE_URL)
-   - service_role key (SUPABASE_SERVICE_ROLE_KEY)
-4. Cola estas variaveis no Vercel e (se quiseres testar local) no teu ambiente local.
+## Built with
 
-## Executar localmente
+- **Frontend:** HTML, CSS and JavaScript in a single page
+- **API:** Node.js serverless functions on Vercel
+- **Storage:** Supabase (PostgreSQL), with each room saved as JSON
+
+## Structure
+
+```text
+public/index.html    # game interface
+api/words.js         # word pairs by category
+api/room.js          # create, join and update rooms
+IMPOSTOR-GAME.sql    # rooms table and trigger
+vercel.json
+```
+
+## Run it locally
+
+1. Create a project in Supabase and run [IMPOSTOR-GAME.sql](IMPOSTOR-GAME.sql) in the SQL Editor.
+2. Set these environment variables, locally and in Vercel:
+   - `SUPABASE_URL`
+   - `SUPABASE_SERVICE_ROLE_KEY` (secret: server side only, never commit it)
+3. Start it with the Vercel CLI:
 
 ```bash
 vercel dev
 ```
 
-Abre http://localhost:3000
+Then open http://localhost:3000.
 
-## Estrutura
-
-```text
-imp/
-  public/
-    index.html      # frontend do jogo
-  api/
-    words.js        # palavras por categoria
-    room.js         # criar/entrar/guardar salas (Supabase)
-  IMPOSTOR-GAME.sql # schema da tabela rooms
-  vercel.json
-  package.json
-  README.md
-```
-
-## Notas
-
-- O ficheiro principal de frontend e [public/index.html](public/index.html).
-- Se precisares de mais palavras, edita [api/words.js](api/words.js).
-
-## Licenca
+## License
 
 MIT
